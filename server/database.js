@@ -2,8 +2,17 @@ const initSqlJs = require('sql.js');
 const fs = require('fs');
 const path = require('path');
 
-const DB_DIR = process.env.DB_DIR || path.join(__dirname, '..');
+// If running on Render, use the persistent disk mount path by default
+let DB_DIR = process.env.DB_DIR;
+if (!DB_DIR) {
+  DB_DIR = process.env.RENDER ? '/opt/render/project/src/data' : path.join(__dirname, '..');
+}
 const DB_PATH = path.join(DB_DIR, 'database.db');
+
+// Ensure directory exists
+if (!fs.existsSync(DB_DIR)) {
+  fs.mkdirSync(DB_DIR, { recursive: true });
+}
 
 let db = null;
 let SQL = null;
