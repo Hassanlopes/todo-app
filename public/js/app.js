@@ -67,7 +67,15 @@
     notificationDot: $('#notificationDot'),
     // Toast
     toastContainer: $('#toastContainer'),
+    // Sushi Battle
+    btnSushiToggle: $('#btnSushiToggle'),
+    sushiModalOverlay: $('#sushiModalOverlay'),
+    sushiModalClose: $('#sushiModalClose'),
+    sushiBattleContainer: $('#sushiBattleContainer'),
+    btnResetSushi: $('#btnResetSushi'),
   };
+
+  let sushiPollInterval = null;
 
   // ======================
   // Initialize
@@ -474,6 +482,100 @@
   }
 
   // ======================
+  // Sushi Battle
+  // ======================
+  function openSushiModal() {
+    elements.sushiModalOverlay.classList.add('active');
+    loadSushiCounters();
+    // Start polling every 3 seconds
+    if (!sushiPollInterval) {
+      sushiPollInterval = setInterval(loadSushiCounters, 3000);
+    }
+  }
+
+  function closeSushiModal() {
+    elements.sushiModalOverlay.classList.remove('active');
+    if (sushiPollInterval) {
+      clearInterval(sushiPollInterval);
+      sushiPollInterval = null;
+    }
+  }
+
+  async function loadSushiCounters() {
+    try {
+      const result = await API.getSushiCounters();
+      renderSushiCounters(result.data);
+    } catch (error) {
+      console.error('Erro ao carregar contadores de sushi:', error);
+    }
+  }
+
+  function renderSushiCounters(counters) {
+    if (!counters || counters.length !== 2) return;
+
+    const p1 = counters[0];
+    const p2 = counters[1];
+
+    const p1Winning = p1.count > p2.count;
+    const p2Winning = p2.count > p1.count;
+
+    elements.sushiBattleContainer.innerHTML = `
+      <div class="sushi-player-card ${p1Winning ? 'winning' : ''}">
+        ${p1Winning ? '<div class="crown-icon">👑</div>' : ''}
+        <div class="sushi-player-name">${escapeHtml(p1.name)}</div>
+        <div class="sushi-score-container">
+          <div class="sushi-score">${p1.count}</div>
+          <div class="sushi-controls">
+            <button class="btn-sushi-action btn-sushi-add" onclick="window.TodoApp.incrementSushi(${p1.id})">+</button>
+            <button class="btn-sushi-action btn-sushi-remove" onclick="window.TodoApp.decrementSushi(${p1.id})">-</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sushi-player-card ${p2Winning ? 'winning' : ''}">
+        ${p2Winning ? '<div class="crown-icon">👑</div>' : ''}
+        <div class="sushi-player-name">${escapeHtml(p2.name)}</div>
+        <div class="sushi-score-container">
+          <div class="sushi-score">${p2.count}</div>
+          <div class="sushi-controls">
+            <button class="btn-sushi-action btn-sushi-add" onclick="window.TodoApp.incrementSushi(${p2.id})">+</button>
+            <button class="btn-sushi-action btn-sushi-remove" onclick="window.TodoApp.decrementSushi(${p2.id})">-</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  async function incrementSushi(id) {
+    try {
+      const result = await API.incrementSushi(id);
+      renderSushiCounters(result.data);
+    } catch (e) {
+      showToast('Erro ao atualizar sushi', 'error');
+    }
+  }
+
+  async function decrementSushi(id) {
+    try {
+      const result = await API.decrementSushi(id);
+      renderSushiCounters(result.data);
+    } catch (e) {
+      showToast('Erro ao atualizar sushi', 'error');
+    }
+  }
+
+  async function resetSushi() {
+    if (!confirm('Tem certeza que deseja zerar os contadores de Sushi?')) return;
+    try {
+      const result = await API.resetSushi();
+      renderSushiCounters(result.data);
+      showToast('Contadores zerados! Comecem!', 'success');
+    } catch (e) {
+      showToast('Erro ao zerar sushi', 'error');
+    }
+  }
+
+  // ======================
   // Utility Functions
   // ======================
   function formatDate(dateStr) {
@@ -599,6 +701,22 @@
     // Notifications
     elements.btnNotificationToggle.addEventListener('click', togglePushNotifications);
 
+    // Sushi Battle
+    if (elements.btnSushiToggle) {
+      elements.btnSushiToggle.addEventListener('click', openSushiModal);
+    }
+    if (elements.sushiModalClose) {
+      elements.sushiModalClose.addEventListener('click', closeSushiModal);
+    }
+    if (elements.sushiModalOverlay) {
+      elements.sushiModalOverlay.addEventListener('click', (e) => {
+        if (e.target === elements.sushiModalOverlay) closeSushiModal();
+      });
+    }
+    if (elements.btnResetSushi) {
+      elements.btnResetSushi.addEventListener('click', resetSushi);
+    }
+
     // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
@@ -619,6 +737,8 @@
     toggleComplete,
     editTask,
     confirmDelete,
+    incrementSushi,
+    decrementSushi,
   };
 
   // ======================

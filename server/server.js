@@ -19,6 +19,7 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 // API Routes
 app.use('/api/tasks', require('./routes/tasks'));
 app.use('/api/notifications', require('./routes/notifications'));
+app.use('/api/sushi', require('./routes/sushi'));
 
 // Health check
 app.get('/api/health', (req, res) => {

@@ -31,6 +31,9 @@
         <p class="header-date" id="headerDate"></p>
       </div>
       <div class="header-right">
+        <button class="btn-icon" id="btnSushiToggle" title="Sushi Battle 🍣">
+          <span style="font-size: 1.2rem; line-height: 1;">🍣</span>
+        </button>
         <button class="btn-icon" id="btnNotificationToggle" title="Ativar notificações push">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
@@ -206,6 +209,29 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Sushi Battle Modal -->
+  <div class="modal-overlay" id="sushiModalOverlay">
+    <div class="modal sushi-modal">
+      <div class="modal-header">
+        <h2 style="display:flex; align-items:center; gap:8px;">🍣 Sushi Battle ⚔️</h2>
+        <button class="btn-icon modal-close" id="sushiModalClose">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="sushi-battle-container" id="sushiBattleContainer">
+          <!-- Filled by JS -->
+        </div>
+        <div class="modal-footer" style="justify-content: center; border-top: none; padding-top: 10px;">
+          <button class="btn btn--secondary" id="btnResetSushi" style="opacity: 0.7; font-size: 0.8rem;">🔄 Zerar Placar</button>
+        </div>
+      </div>
     </div>
   </div>
 

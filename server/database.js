@@ -71,6 +71,14 @@ function initializeSchema() {
     )
   `);
 
+  db.run(`
+    CREATE TABLE IF NOT EXISTS sushi_counters (
+      id INTEGER PRIMARY KEY,
+      name TEXT NOT NULL,
+      count INTEGER DEFAULT 0
+    )
+  `);
+
   // Insert default categories if empty
   const result = db.exec('SELECT COUNT(*) as count FROM categories');
   const count = result.length > 0 ? result[0].values[0][0] : 0;
@@ -90,6 +98,15 @@ function initializeSchema() {
       stmt.run(cat);
     }
     stmt.free();
+  }
+
+  // Insert default sushi counters if empty
+  const sushiCountResult = db.exec('SELECT COUNT(*) as count FROM sushi_counters');
+  const sushiCount = sushiCountResult.length > 0 ? sushiCountResult[0].values[0][0] : 0;
+
+  if (sushiCount === 0) {
+    db.run("INSERT INTO sushi_counters (id, name, count) VALUES (1, 'Ari Hassan', 0)");
+    db.run("INSERT INTO sushi_counters (id, name, count) VALUES (2, 'Maria Clara', 0)");
   }
 
   saveDatabase();

@@ -1128,3 +1128,141 @@ body {
     gap: 10px;
   }
 }
+
+/* --- Sushi Battle --- */
+.sushi-modal {
+  max-width: 600px;
+}
+
+.sushi-battle-container {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.sushi-player-card {
+  flex: 1;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 30px 20px;
+  text-align: center;
+  position: relative;
+  transition: all var(--transition-normal);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.sushi-player-card.winning {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 30px var(--accent-primary-glow);
+  transform: translateY(-5px);
+}
+
+.sushi-player-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.sushi-score-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.sushi-score {
+  font-size: 5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-primary);
+  text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.sushi-controls {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.btn-sushi-action {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  color: white;
+}
+
+.btn-sushi-add {
+  background: linear-gradient(135deg, #00d4aa 0%, #00b894 100%);
+  box-shadow: 0 4px 15px rgba(0, 212, 170, 0.3);
+}
+
+.btn-sushi-add:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(0, 212, 170, 0.4);
+}
+
+.btn-sushi-add:active {
+  transform: scale(0.95);
+}
+
+.btn-sushi-remove {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+  width: 40px;
+  height: 40px;
+  font-size: 1.2rem;
+  margin-top: 5px;
+}
+
+.btn-sushi-remove:hover {
+  transform: scale(1.1);
+}
+
+.btn-sushi-remove:active {
+  transform: scale(0.95);
+}
+
+.crown-icon {
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 3rem;
+  filter: drop-shadow(0 4px 10px rgba(255, 217, 61, 0.5));
+  animation: float-crown 2s ease-in-out infinite;
+}
+
+@keyframes float-crown {
+  0%, 100% { transform: translate(-50%, 0) rotate(-10deg); }
+  50% { transform: translate(-50%, -10px) rotate(10deg); }
+}
+
+@media (max-width: 640px) {
+  .sushi-battle-container {
+    flex-direction: column;
+    gap: 30px;
+  }
+  .sushi-player-card {
+    padding: 20px;
+  }
+  .crown-icon {
+    top: -20px;
+    font-size: 2.5rem;
+  }
+}

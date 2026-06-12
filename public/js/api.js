@@ -88,4 +88,21 @@ const API = {
       method: 'POST',
     });
   },
+
+  // Sushi Battle
+  async getSushiCounters() {
+    return this.request('/sushi');
+  },
+
+  async incrementSushi(id) {
+    return this.request(`/sushi/${id}/increment`, { method: 'POST' });
+  },
+
+  async decrementSushi(id) {
+    return this.request(`/sushi/${id}/decrement`, { method: 'POST' });
+  },
+
+  async resetSushi() {
+    return this.request('/sushi/reset', { method: 'POST' });
+  },
 };
