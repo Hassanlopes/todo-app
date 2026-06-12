@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: todo-app-pessoal
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server/server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_DIR
+        value: /opt/render/project/src/data
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_PASS
+        sync: false
+      - key: EMAIL_TO
+        sync: false
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_EMAIL
+        sync: false
+    disk:
+      name: todo-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
